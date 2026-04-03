@@ -42,6 +42,7 @@ cards.forEach((img, index) => {
         if (lock || card.classList.contains('flipped'))
             return;
         card.classList.add('flipped');
+        flip.currentTime = 0;
         flip.play();
         if (!first) {
             first = obj;
@@ -50,6 +51,7 @@ cards.forEach((img, index) => {
         second = obj;
         lock = true;
         if (first.image === second.image) {
+            match.currentTime = 0;
             match.play();
             count++;
             Progress();
@@ -61,6 +63,7 @@ cards.forEach((img, index) => {
             }
         }
         else {
+            wrong.currentTime = 0;
             wrong.play();
             setTimeout(() => {
                 if (first && second) {
