@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Memory Game</title>
+
+  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css">
+  <script defer type="module" src="type.js"></script>
+  <script defer src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+  <style>
+    body { background: url('assets/brain.jpg') center/contain repeat; }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .card {
+      height: 120px;
+      perspective: 1000px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-number {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 99;
+      font-size: 50px;
+      font-weight: bold;
+      color: #fff;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .flipped .card-number {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+    }
+
+    .flipped .inner {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+    }
+
+    .front {
+      transform: rotateY(180deg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#fff;
+    }
+
+    .back {
+      background: url('assets/back.jpg') center/contain no-repeat;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .progress {
+      height: 25px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container mt-4 text-center">
+  <div class="progress mt-3">
+    <div id="progressBar" class="progress-bar">
+      0%
+    </div>
+  </div>
+  <div id="board" class="game-board"></div>
+</div>
+</body>
+</html>
